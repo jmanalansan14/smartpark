@@ -1,0 +1,496 @@
+{
+  "info": {
+    "_postman_id": "43174867-5472-4114-a67f-6df675472f48",
+    "name": "SmartPark",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "9603062"
+  },
+  "item": [
+    {
+      "name": "Auth endpoint",
+      "item": [
+        {
+          "name": "auth login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "admin",
+                  "type": "text",
+                  "uuid": "50333675-4e2a-44ad-adc0-d68aa941fff5"
+                },
+                {
+                  "key": "password",
+                  "value": "password",
+                  "type": "text",
+                  "uuid": "6a9b1df2-91e9-4987-b609-6d99bf07894d"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8080/auth/login",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Parking lot endpoint",
+      "item": [
+        {
+          "name": "create lot",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3MzcwNzI1MCwiZXhwIjoxNzczNzEwODUwfQ.1HRSnWOEmKzi_khSWWPnuSc0c9tC2pYy6X6m594efp0",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"lotId\":\"LOT-DELA_ROSA_1\",\r\n    \"location\":\"DELA ROSA CARPARK 1, MAKATI CITY\",\r\n    \"capacity\": 1,\r\n    \"costPerMinute\": 1.50\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/parking-lots",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "parking-lots"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update lot",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3MzcwNzI1MCwiZXhwIjoxNzczNzEwODUwfQ.1HRSnWOEmKzi_khSWWPnuSc0c9tC2pYy6X6m594efp0",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n        \"location\": \"Tagapo, Santa Rosa\",\r\n        \"capacity\": 2,\r\n        \"costPerMinute\": 2.5\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/parking-lots/LOT-TAGAPO",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "parking-lots",
+                "LOT-TAGAPO"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "retrieve lot - by id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3MzcwNzI1MCwiZXhwIjoxNzczNzEwODUwfQ.1HRSnWOEmKzi_khSWWPnuSc0c9tC2pYy6X6m594efp0",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:8080/parking-lots/LOT-MAKATI",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "parking-lots",
+                "LOT-MAKATI"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "retrieve lot - all",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3MzcwNzI1MCwiZXhwIjoxNzczNzEwODUwfQ.1HRSnWOEmKzi_khSWWPnuSc0c9tC2pYy6X6m594efp0",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:8080/parking-lots",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "parking-lots"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Vehicle endpoint",
+      "item": [
+        {
+          "name": "register vehicle",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"licensePlate\":\"MAK-5566\",\r\n    \"type\":\"CAR\",\r\n    \"ownerName\": \"Kira Yamato\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/vehicles",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "vehicles"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update vehicle",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"type\":\"MOTORCYCLE\",\r\n    \"ownerName\": \"Kira Yamato\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/vehicles/MAK-5566",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "vehicles",
+                "MAK-5566"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "retrieve vehicle - by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/vehicles/NCR-5566",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "vehicles",
+                "NCR-5566"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "retrieve vehicle - all",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/vehicles",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "vehicles"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Parking session endpoint",
+      "item": [
+        {
+          "name": "check-in",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"licensePlate\":\"LAG-9988\",\r\n    \"lotId\": \"LOT-TAGAPO\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/parking-session/check-in",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "parking-session",
+                "check-in"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "check-out",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"licensePlate\":\"MAK-5566\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/parking-session/check-out",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "parking-session",
+                "check-out"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "retrieve parking sessions - by license plate",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"licensePlate\":\"MAK-1236\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/parking-session/vehicle/MAK-1234",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "parking-session",
+                "vehicle",
+                "MAK-1234"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "retrieve parking sessions - by lot id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/parking-session/lot/MAK-1234",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "parking-session",
+                "lot",
+                "MAK-1234"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "retrieve parking sessions - all",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"licensePlate\":\"MAK-1236\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/parking-session",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "parking-session"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "api sample",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3MzU5NjczMCwiZXhwIjoxNzczNjAwMzMwfQ.Q5AA1g4I9BhbqEmUwy4GK8XKHZCqwOI4sdtNxWiSs3E",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "localhost:8080/api/sample",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "sample"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "pm.sendRequest({\r",
+          "    url: 'http://localhost:8080/auth/login',\r",
+          "    method: 'POST',\r",
+          "    header: {\r",
+          "        'Content-Type': 'application/x-www-form-urlencoded'\r",
+          "    },\r",
+          "    body: {\r",
+          "        mode: 'urlencoded',\r",
+          "        urlencoded: [\r",
+          "            { key: 'username', value: 'admin' },\r",
+          "            { key: 'password', value: 'password' }\r",
+          "        ]\r",
+          "    }\r",
+          "}, function (err, res) {\r",
+          "    if (!err) {\r",
+          "        var jsonData = res.json();\r",
+          "        pm.environment.set(\"access_token\", jsonData.token);\r",
+          "    }\r",
+          "});"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
