@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: smartpark
+  datasource:
+    url: jdbc:h2:mem:parkingdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    defer-datasource-initialization: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+parking:
+  overstay:
+    enabled: true
+    minutes: 15

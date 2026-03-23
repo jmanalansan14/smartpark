@@ -51,6 +51,14 @@ java -jar target/smartpark-1.0.0-SNAPSHOT.jar
 H2 console:
 http://localhost:8080/h2-console
 
+🔐 Default Admin Credential
+The application loads an initial admin user from data.sql for testing:
+
+Username: admin
+Password: password
+
+Note: The password is stored as a BCrypt hash in data.sql.
+
 📁 Endpoints (Short Overview)
 - POST /parking-session/check-in
 - POST /parking-session/check-out
